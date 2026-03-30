@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CFRP Circular Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar glass">
+        <div>
+          <p class="eyebrow">Interactive Learning System</p>
+          <h1>CFRP Circular Lab</h1>
+          <p class="sidebar-copy">
+            Explore how carbon fiber composites behave, why they are difficult to recycle,
+            and how engineering decisions reshape waste, cost, and material quality.
+          </p>
+        </div>
+
+        <nav class="module-nav" id="moduleNav">
+          <button class="nav-item active" data-target="intro">01 Intro</button>
+          <button class="nav-item" data-target="explorer">02 Material Explorer</button>
+          <button class="nav-item" data-target="simulator">03 Problem Simulator</button>
+          <button class="nav-item" data-target="lab">04 Recycling Lab</button>
+          <button class="nav-item" data-target="scenarios">05 What-If Engine</button>
+          <button class="nav-item" data-target="challenge">06 Decision Challenge</button>
+          <button class="nav-item" data-target="future">07 Future Vision</button>
+        </nav>
+
+        <div class="sidebar-footer glass subtle">
+          <span>Learning mode</span>
+          <strong id="learningMode">Explore the waste problem</strong>
+        </div>
+      </aside>
+
+      <main class="main-stage">
+        <section class="hero-band">
+          <div>
+            <p class="eyebrow">Application-style learning experience</p>
+            <h2>Recyclability of Carbon Fiber Composites</h2>
+          </div>
+          <div class="hero-meta glass">
+            <div>
+              <span>Material</span>
+              <strong>Carbon Fiber Reinforced Polymer</strong>
+            </div>
+            <div>
+              <span>Core tension</span>
+              <strong>Performance vs circularity</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="module active" id="intro">
+          <div class="module-heading">
+            <div>
+              <p class="eyebrow">01 Intro Experience</p>
+              <h3>What should we do with high-performance waste?</h3>
+            </div>
+            <div class="narration glass" id="introNarration">
+              2050 is approaching. Aircraft retire, turbine blades age, and premium composite waste keeps growing.
+            </div>
+          </div>
+
+          <div class="grid two">
+            <article class="glass panel scenario-panel">
+              <div class="scenario-visual">
+                <div class="waste-card aircraft active" data-scenario="aircraft">
+                  <span>Aircraft wing offcuts</span>
+                  <strong>High fiber value, strict quality needs</strong>
+                </div>
+                <div class="waste-card turbine" data-scenario="turbine">
+                  <span>Wind turbine blades</span>
+                  <strong>Massive volume, hard to handle logistics</strong>
+                </div>
+                <div class="waste-card auto" data-scenario="auto">
+                  <span>Automotive scrap</span>
+                  <strong>Cost pressure, variable feedstock</strong>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="mini-stat">
+                  <span>Waste source</span>
+                  <strong id="introSource">Aircraft manufacturing scrap</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Estimated volume</span>
+                  <strong id="introVolume">24,000 t/yr</strong>
+                </div>
+                <div class="mini-stat">
+                  <span>Urgency</span>
+                  <strong id="introUrgency">High</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass panel decision-panel">
+              <p class="panel-label">Choose an immediate response</p>
+              <div class="decision-grid" id="introChoices">
+                <button class="choice-card" data-choice="landfill">
+                  <span>Landfill</span>
+                  <strong>Cheap now, worst long-term outcome</strong>
+                </button>
+                <button class="choice-card" data-choice="incinerate">
+                  <span>Incinerate</span>
+                  <strong>Energy recovery, fibers lost</strong>
+                </button>
+                <button class="choice-card" data-choice="downcycle">
+                  <span>Mechanical recovery</span>
+                  <strong>Low cost, lower-value reuse</strong>
+                </button>
+                <button class="choice-card" data-choice="recover">
+                  <span>Advanced recycling</span>
+                  <strong>Higher effort, better circularity</strong>
+                </button>
+              </div>
+              <div class="feedback-card" id="introFeedback">
+                Select a pathway to see the immediate trade-off.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module" id="explorer">
+          <div class="module-heading">
+            <div>
+              <p class="eyebrow">02 Material Explorer</p>
+              <h3>Peel apart CFRP and see why recycling is difficult</h3>
+            </div>
+            <div class="narration glass" id="explorerNarration">
+              Toggle layers. Notice how the same matrix that protects fibers also makes separation difficult.
+            </div>
+          </div>
+
+          <div class="grid two">
+            <article class="glass panel">
+              <div class="toggle-row">
+                <button class="toggle active" data-layer="fiber">Fiber</button>
+                <button class="toggle active" data-layer="resin">Resin</button>
+                <button class="toggle active" data-layer="structure">Structure</button>
+              </div>
+              <div class="material-stage">
+                <div class="material-stack" id="materialStack">
+                  <div class="layer structure-layer">Laminate architecture</div>
+                  <div class="layer resin-layer">Thermoset resin matrix</div>
+                  <div class="layer fiber-layer">Carbon fiber bundles</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass panel">
+              <div class="property-grid">
+                <div class="property-card">
+                  <span>Strength-to-weight</span>
+                  <strong id="propStrength">9.4 / 10</strong>
+                </div>
+                <div class="property-card">
+                  <span>Mass efficiency</span>
+                  <strong id="propWeight">8.8 / 10</strong>
+                </div>
+                <div class="property-card">
+                  <span>Recyclability</span>
+                  <strong id="propRecycle">4.0 / 10</strong>
+                </div>
+                <div class="property-card">
+                  <span>Repair complexity</span>
+                  <strong id="propRepair">7.7 / 10</strong>
+                </div>
+              </div>
+              <div class="explainer-list" id="explainerList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module" id="simulator">
+          <div class="module-heading">
+            <div>
+              <p class="eyebrow">03 Problem Simulator</p>
+              <h3>Watch composite waste accumulate over time</h3>
+            </div>
+            <div class="narration glass" id="simNarration">
+              Try increasing production faster than recycling. The landfill signal rises immediately.
+            </div>
+          </div>
+
+          <div class="grid two">
+            <article class="glass panel controls-panel">
+              <label>
+                <span>Production rate</span>
+                <input type="range" id="productionRate" min="20" max="120" value="65" />
+                <strong><span id="productionValue">65</span> kt/year</strong>
+              </label>
+              <label>
+                <span>Recycling rate</span>
+                <input type="range" id="recyclingRate" min="5" max="95" value="28" />
+                <strong><span id="recyclingValue">28</span>% of waste stream</strong>
+              </label>
+              <label>
+                <span>Simulation horizon</span>
+                <input type="range" id="timeHorizon" min="5" max="30" value="18" />
+                <strong><span id="timeValue">18</span> years</strong>
+              </label>
+              <div class="impact-summary">
+                <div>
+                  <span>Total waste generated</span>
+                  <strong id="totalWaste">0 kt</strong>
+                </div>
+                <div>
+                  <span>Recovered</span>
+                  <strong id="recoveredWaste">0 kt</strong>
+                </div>
+                <div>
+                  <span>Landfilled / lost</span>
+                  <strong id="lostWaste">0 kt</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass panel">
+              <div class="chart-header">
+                <span>Waste system view</span>
+                <strong id="impactBadge">Landfill pressure: Moderate</strong>
+              </div>
+              <div class="chart-bars" id="wasteChart"></div>
+              <div class="landfill-meter">
+                <div class="landfill-fill" id="landfillFill"></div>
+              </div>
+              <div class="chart-legend">
+                <span><i class="dot waste"></i> Generated</span>
+                <span><i class="dot recovered"></i> Recovered</span>
+                <span><i class="dot landfill"></i> Lost</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module" id="lab">
+          <div class="module-heading">
+            <div>
+              <p class="eyebrow">04 Recycling Lab</p>
+              <h3>Balance quality, cost, energy, and scale in real time</h3>
+            </div>
+            <div class="narration glass" id="labNarration">
+              Switch methods, then push temperature and energy. Watch quality rise while cost and impact fight back.
+            </div>
+          </div>
+
+          <div class="grid two">
+            <article class="glass panel controls-panel">
+              <div class="segmented" id="methodButtons">
+                <button class="method-button active" data-method="mechanical">Mechanical</button>
+                <button class="method-button" data-method="pyrolysis">Pyrolysis</button>
+                <button class="method-button" data-method="solvolysis">Solvolysis</button>
+              </div>
+              <label>
+                <span>Temperature / process intensity</span>
+                <input type="range" id="temperature" min="20" max="100" value="38" />
+                <strong><span id="temperatureValue">38</span> / 100</strong>
+              </label>
+              <label>
+                <span>Energy input</span>
+                <input type="range" id="energy" min="10" max="100" value="42" />
+                <strong><span id="energyValue">42</span> / 100</strong>
+              </label>
+              <label>
+                <span>Budget constraint</span>
+                <input type="range" id="budget" min="20" max="120" value="65" />
+                <strong>$<span id="budgetValue">65</span> / kg limit</strong>
+              </label>
+            </article>
+
+            <article class="glass panel">
+              <div class="output-grid">
+                <div class="output-card">
+                  <span>Fiber quality retained</span>
+                  <strong id="fiberQuality">0%</strong>
+                </div>
+                <div class="output-card">
+                  <span>Process cost</span>
+                  <strong id="processCost">$0/kg</strong>
+                </div>
+                <div class="output-card">
+                  <span>Environmental impact</span>
+                  <strong id="envImpact">0</strong>
+                </div>
+                <div class="output-card">
+                  <span>Scalability</span>
+                  <strong id="scalability">0 / 100</strong>
+                </div>
+              </div>
+              <div class="tradeoff-viz">
+                <div class="trade-bar">
+                  <span>Quality</span>
+                  <div class="bar-track"><div id="qualityBar"></div></div>
+                </div>
+                <div class="trade-bar">
+                  <span>Cost load</span>
+                  <div class="bar-track"><div id="costBar"></div></div>
+                </div>
+                <div class="trade-bar">
+                  <span>Environmental load</span>
+                  <div class="bar-track"><div id="impactBar"></div></div>
+                </div>
+                <div class="trade-bar">
+                  <span>Scale readiness</span>
+                  <div class="bar-track"><div id="scaleBar"></div></div>
+                </div>
+              </div>
+              <div class="feedback-card" id="labInsight"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module" id="scenarios">
+          <div class="module-heading">
+            <div>
+              <p class="eyebrow">05 What-If Scenario Engine</p>
+              <h3>Run guided missions with preset engineering priorities</h3>
+            </div>
+            <div class="narration glass" id="scenarioNarration">
+              Each mission loads different physics, economics, and sustainability priorities into the lab.
+            </div>
+          </div>
+
+          <div class="grid three">
+            <button class="glass panel scenario-select" data-scenario-preset="aircraftWing">
+              <span>Recycle aircraft wing waste</span>
+              <strong>Preserve high-value fibers under quality constraints</strong>
+            </button>
+            <button class="glass panel scenario-select" data-scenario-preset="autoScrap">
+              <span>Low-cost automotive scrap</span>
+              <strong>Cost matters more than perfect fiber performance</strong>
+            </button>
+            <button class="glass panel scenario-select" data-scenario-preset="sustainabilityMax">
+              <span>Maximize sustainability</span>
+              <strong>Push circularity even if throughput slows</strong>
+            </button>
+          </div>
+
+          <div class="grid two">
+            <article class="glass panel">
+              <div class="scenario-result-header">
+                <span>Loaded scenario</span>
+                <strong id="scenarioTitle">Choose a mission</strong>
+              </div>
+              <div class="scenario-kpis">
+                <div>
+                  <span>Recommended method</span>
+                  <strong id="scenarioMethod">-</strong>
+                </div>
+                <div>
+                  <span>Expected outcome</span>
+                  <strong id="scenarioOutcome">-</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass panel">
+              <p class="panel-label">Why this happens</p>
+              <div class="feedback-card large" id="scenarioExplanation">
+                Scenario logic will appear here, then the Recycling Lab updates automatically.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module" id="challenge">
+          <div class="module-heading">
+            <div>
+              <p class="eyebrow">06 Decision Challenge</p>
+              <h3>Choose the best pathway under live constraints</h3>
+            </div>
+            <div class="narration glass" id="challengeNarration">
+              You are the recycling lead. Hit the best combined score for cost efficiency, sustainability, and quality.
+            </div>
+          </div>
+
+          <div class="grid two">
+            <article class="glass panel">
+              <div class="challenge-brief">
+                <div>
+                  <span>Feedstock</span>
+                  <strong id="challengeFeedstock">Offshore blade decommissioning waste</strong>
+                </div>
+                <div>
+                  <span>Budget cap</span>
+                  <strong id="challengeBudget">$58/kg</strong>
+                </div>
+                <div>
+                  <span>Minimum quality target</span>
+                  <strong id="challengeQuality">62%</strong>
+                </div>
+                <div>
+                  <span>CO2 intensity cap</span>
+                  <strong id="challengeImpact">48 / 100</strong>
+                </div>
+              </div>
+              <div class="decision-grid compact">
+                <button class="choice-card challenge-choice" data-answer="mechanical">Mechanical</button>
+                <button class="choice-card challenge-choice" data-answer="pyrolysis">Pyrolysis</button>
+                <button class="choice-card challenge-choice" data-answer="solvolysis">Solvolysis</button>
+              </div>
+            </article>
+
+            <article class="glass panel">
+              <div class="score-ring-wrap">
+                <div class="score-ring" id="scoreRing">
+                  <strong id="challengeScore">0</strong>
+                  <span>score</span>
+                </div>
+                <div class="score-breakdown" id="challengeBreakdown">
+                  Make a decision to see how your engineering trade-off performs.
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module" id="future">
+          <div class="module-heading">
+            <div>
+              <p class="eyebrow">07 Future Vision</p>
+              <h3>See how better recycling unlocks a circular CFRP economy</h3>
+            </div>
+            <div class="narration glass" id="futureNarration">
+              Advance the technology slider and notice waste leakage shrink while recovered fiber loops back into manufacturing.
+            </div>
+          </div>
+
+          <div class="grid two">
+            <article class="glass panel controls-panel">
+              <label>
+                <span>Technology maturity</span>
+                <input type="range" id="maturity" min="1" max="10" value="4" />
+                <strong>TRL <span id="maturityValue">4</span></strong>
+              </label>
+              <label>
+                <span>Policy support</span>
+                <input type="range" id="policy" min="0" max="100" value="36" />
+                <strong><span id="policyValue">36</span> / 100</strong>
+              </label>
+              <label>
+                <span>Market demand for recycled fiber</span>
+                <input type="range" id="demand" min="0" max="100" value="44" />
+                <strong><span id="demandValue">44</span> / 100</strong>
+              </label>
+            </article>
+
+            <article class="glass panel">
+              <div class="loop-diagram">
+                <div class="loop-node manufacture">Manufacture</div>
+                <div class="loop-node use">Use phase</div>
+                <div class="loop-node recovery">Recovery</div>
+                <div class="loop-node remanufacture">Re-manufacture</div>
+                <svg viewBox="0 0 400 260" class="loop-svg">
+                  <path id="loopMain" d="M70 80 C130 10 270 10 330 80" />
+                  <path id="loopDown" d="M330 90 C350 150 320 220 240 230" />
+                  <path id="loopReturn" d="M220 230 C150 240 90 220 70 150" />
+                  <path id="loopUp" d="M65 135 C55 115 55 95 70 80" />
+                </svg>
+              </div>
+              <div class="future-metrics">
+                <div>
+                  <span>Closed-loop recovery</span>
+                  <strong id="closedLoopRate">0%</strong>
+                </div>
+                <div>
+                  <span>Virgin fiber displacement</span>
+                  <strong id="virginDisplacement">0%</strong>
+                </div>
+                <div>
+                  <span>Waste leakage</span>
+                  <strong id="wasteLeakage">0%</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
